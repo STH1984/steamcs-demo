@@ -1,0 +1,41 @@
+Date,Time,Meeting Type,Title,Duration,Phase,Sprint,Description,Attendees,Status
+2026-05-05,10:00,Sprint Planning,Sprint 1.1 Planning - Backend Skeleton,60,Phase 1: Foundation,1.1,Review requirements for backend setup. Create test plan. Assign tasks to Junior Dev.,Team,Scheduled
+2026-05-07,09:00,Standup,Mid-Sprint Standup,30,Phase 1: Foundation,1.1,Progress update. Blockers? Risks?,Team,Scheduled
+2026-05-08,14:00,Handoff Meeting,DevOps Handoff - DirectAdmin Setup,45,Phase 1: Foundation,1.1,Transfer DirectAdmin access. Configure subdomains, Node.js, MySQL, environment variables.,You; DevOps Agent,Scheduled
+2026-05-09,14:00,Sprint Review,Sprint 1.1 Review - Backend Ready,60,Phase 1: Foundation,1.1,Demo: API endpoints working. Database connected. QA sign-off. Go/No-Go decision.,Team,Scheduled
+2026-05-12,10:00,Sprint Planning,Sprint 1.2 Planning - Authentication,60,Phase 1: Foundation,1.2,Clerk integration. Auth endpoints. Protected routes.,Team,Scheduled
+2026-05-14,09:00,Standup,Mid-Sprint Standup,30,Phase 1: Foundation,1.2,Progress update. Blockers? Risks?,Team,Scheduled
+2026-05-16,14:00,Sprint Review,Sprint 1.2 Review - Auth Working,60,Phase 1: Foundation,1.2,Demo: Login/logout working. Protected API calls. QA sign-off.,Team,Scheduled
+2026-05-19,10:00,Sprint Planning,Sprint 1.3 Planning - Vue Frontend,60,Phase 1: Foundation,1.3,Vue setup. Clerk UI. Dashboard skeleton. Authenticated routes.,Team,Scheduled
+2026-05-21,09:00,Standup,Mid-Sprint Standup,30,Phase 1: Foundation,1.3,Progress update. Blockers? Risks?,Team,Scheduled
+2026-05-23,14:00,Sprint Review,Sprint 1.3 Review - Frontend Ready,60,Phase 1: Foundation,1.3,Demo: Can login, see dashboard. API calls authenticated. QA sign-off.,Team,Scheduled
+2026-05-23,15:15,Retrospective,Phase 1 Retrospective,45,Phase 1: Foundation,1.3,What went well? What to improve? Foundation is complete and working!,Team,Scheduled
+2026-05-26,10:00,Sprint Planning,Sprint 2.1 Planning - Email Webhook,60,Phase 2: Email Intake,2.1,Email webhook setup. Parse emails. Store in database.,Team,Scheduled
+2026-05-28,09:00,Standup,Mid-Sprint Standup,30,Phase 2: Email Intake,2.1,Progress update. Blockers? Risks?,Team,Scheduled
+2026-05-30,14:00,Sprint Review,Sprint 2.1 Review - Email Receiving,60,Phase 2: Email Intake,2.1,Demo: Send test email → appears in database. Parsing works. QA sign-off.,Team,Scheduled
+2026-06-02,10:00,Sprint Planning,Sprint 2.2 Planning - Inquiry Dashboard,60,Phase 2: Email Intake,2.2,Dashboard shows all inquiries. View details. Update status.,Team,Scheduled
+2026-06-04,09:00,Standup,Mid-Sprint Standup,30,Phase 2: Email Intake,2.2,Progress update. Blockers? Risks?,Team,Scheduled
+2026-06-06,14:00,Sprint Review,Sprint 2.2 Review - Dashboard Working,60,Phase 2: Email Intake,2.2,Demo: See all emails. Click to view. Mark as processing. QA sign-off.,Team,Scheduled
+2026-06-06,15:15,Retrospective,Phase 2 Retrospective,45,Phase 2: Email Intake,2.2,Email intake complete! Can receive and view inquiries.,Team,Scheduled
+2026-06-09,10:00,Sprint Planning,Sprint 3.1 Planning - Claude API Integration,60,Phase 3: Response Generation,3.1,Claude API integration. Generate responses. Store responses.,Team,Scheduled
+2026-06-11,09:00,Standup,Mid-Sprint Standup,30,Phase 3: Response Generation,3.1,Progress update. Blockers? Risks?,Team,Scheduled
+2026-06-13,14:00,Sprint Review,Sprint 3.1 Review - Claude Integration,60,Phase 3: Response Generation,3.1,Demo: Send message → AI generates response. Stored in DB. QA sign-off.,Team,Scheduled
+2026-06-16,10:00,Sprint Planning,Sprint 3.2 Planning - Knowledge Base,60,Phase 3: Response Generation,3.2,Upload KB documents. Retrieve relevant KB. Include sources in response.,Team,Scheduled
+2026-06-18,09:00,Standup,Mid-Sprint Standup,30,Phase 3: Response Generation,3.2,Progress update. Blockers? Risks?,Team,Scheduled
+2026-06-20,14:00,Sprint Review,Sprint 3.2 Review - KB Integration,60,Phase 3: Response Generation,3.2,Demo: Upload KB → AI uses it → Response cites sources. QA sign-off.,Team,Scheduled
+2026-06-20,15:15,Retrospective,Phase 3 Retrospective + Claude Demo,60,Phase 3: Response Generation,3.2,AI response generation complete! Demo Claude capabilities.,Team,Scheduled
+2026-06-23,10:00,Sprint Planning,Sprint 4.1 Planning - Review Workflow,60,Phase 4: Review Workflow,4.1,Human review interface. Edit response. Approve/reject buttons.,Team,Scheduled
+2026-06-25,09:00,Standup,Mid-Sprint Standup,30,Phase 4: Review Workflow,4.1,Progress update. Blockers? Risks?,Team,Scheduled
+2026-06-25,14:00,Milestone/Checkpoint,Mid-Project Checkpoint,60,Phase 4: Review Workflow,4.1,YOU + LEAD DEV: Progress review. Any scope changes? Performance OK? On track?,You; Lead Dev,Scheduled
+2026-06-27,14:00,Sprint Review,Sprint 4.1 Review - Review Ready,60,Phase 4: Review Workflow,4.1,Demo: See message + response. Edit text. Approve/reject. Status updates. QA sign-off.,Team,Scheduled
+2026-06-30,10:00,Sprint Planning,Sprint 5.1 Planning - Email Reply,60,Phase 5: Sending,5.1,Send approved response as email reply. Track sent status. Error handling.,Team,Scheduled
+2026-07-02,09:00,Standup,Mid-Sprint Standup,30,Phase 5: Sending,5.1,Progress update. Blockers? Risks?,Team,Scheduled
+2026-07-04,14:00,Sprint Review,Sprint 5.1 Review - Email Sending,60,Phase 5: Sending,5.1,Demo: Approve response → Email sent to customer. Status updated. QA sign-off.,Team,Scheduled
+2026-07-04,15:15,Retrospective,Phase 5 Retrospective - Core MVP Complete!,45,Phase 5: Sending,5.1,CORE WORKFLOW COMPLETE! Can receive → process → review → send!,Team,Scheduled
+2026-07-07,10:00,Sprint Planning,Sprint 6.1 Planning - Analytics,60,Phase 6: Analytics,6.1,Dashboard metrics. Charts. Performance stats.,Team,Scheduled
+2026-07-09,09:00,Standup,Mid-Sprint Standup,30,Phase 6: Analytics,6.1,Progress update. Blockers? Risks?,Team,Scheduled
+2026-07-11,14:00,Sprint Review,Sprint 6.1 Review - Analytics Working,60,Phase 6: Analytics,6.1,Demo: Dashboard shows metrics. Charts accurate. Can see performance. QA sign-off.,Team,Scheduled
+2026-07-14,10:00,Sprint Planning,Sprint 7.1 Planning - Hardening & Polish,60,Phase 7: Hardening,7.1,Error handling. Security. Testing. Documentation. Production-ready.,Team,Scheduled
+2026-07-16,09:00,Standup,Mid-Sprint Standup,30,Phase 7: Hardening,7.1,Progress update. Final push! Any blockers?,Team,Scheduled
+2026-07-18,14:00,Sprint Review,Sprint 7.1 Final Review - MVP Complete,60,Phase 7: Hardening,7.1,Demo: Full system working. No errors. Secure. Tested. Ready for production!,Team,Scheduled
+2026-07-18,15:15,Milestone/Checkpoint,MVP Complete - Go Live Decision,60,Phase 7: Hardening,7.1,FINAL DECISION: Ready for first customers? Go/No-Go. Launch plan.,You; Lead Dev,Scheduled

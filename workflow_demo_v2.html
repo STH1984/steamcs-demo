@@ -1,0 +1,1290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Omnichannel AI Customer Service - Interactive Demo v2</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            font-size: 16px;
+            opacity: 0.9;
+        }
+
+        .content {
+            display: flex;
+            min-height: 600px;
+        }
+
+        .sidebar {
+            width: 250px;
+            background: #f8f9fa;
+            border-right: 1px solid #e0e0e0;
+            padding: 20px;
+            overflow-y: auto;
+        }
+
+        .workflow-steps {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .step-button {
+            padding: 12px 16px;
+            border: none;
+            background: white;
+            border-left: 4px solid #e0e0e0;
+            cursor: pointer;
+            text-align: left;
+            font-size: 14px;
+            transition: all 0.3s;
+            border-radius: 4px;
+        }
+
+        .step-button:hover {
+            background: #f0f0f0;
+            border-left-color: #667eea;
+        }
+
+        .step-button.active {
+            background: #667eea;
+            color: white;
+            border-left-color: #667eea;
+            font-weight: 600;
+        }
+
+        .main-content {
+            flex: 1;
+            padding: 40px;
+            overflow-y: auto;
+            animation: fadeIn 0.5s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .screen {
+            display: none;
+        }
+
+        .screen.active {
+            display: block;
+        }
+
+        .screen h2 {
+            color: #333;
+            margin-bottom: 20px;
+            font-size: 24px;
+        }
+
+        .screen p {
+            color: #666;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .inbox {
+            background: #f8f9fa;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .inbox-item {
+            padding: 16px;
+            border-bottom: 1px solid #e0e0e0;
+            cursor: pointer;
+            transition: background 0.3s;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .inbox-item:hover {
+            background: #f0f0f0;
+        }
+
+        .inbox-item.selected {
+            background: #e8f1ff;
+            border-left: 4px solid #667eea;
+        }
+
+        .channel-icon {
+            display: inline-block;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: #e0e0e0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            margin-right: 12px;
+        }
+
+        .inbox-item-info {
+            flex: 1;
+        }
+
+        .inbox-item-name {
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 4px;
+        }
+
+        .inbox-item-preview {
+            font-size: 13px;
+            color: #999;
+            overflow: hidden;
+            white-space: nowrap;
+            text-overflow: ellipsis;
+        }
+
+        .urgency-badge {
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 600;
+            margin-left: 12px;
+        }
+
+        .urgency-high {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .urgency-medium {
+            background: #d1ecf1;
+            color: #0c5460;
+        }
+
+        .urgency-low {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .data-capture {
+            background: white;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .data-row {
+            display: flex;
+            padding: 12px 0;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .data-row:last-child {
+            border-bottom: none;
+        }
+
+        .data-label {
+            font-weight: 600;
+            color: #667eea;
+            width: 120px;
+            min-width: 120px;
+        }
+
+        .data-value {
+            color: #333;
+            flex: 1;
+        }
+
+        .analysis-panel {
+            background: #f8f9fa;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .analysis-item {
+            margin-bottom: 16px;
+        }
+
+        .analysis-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .analysis-label {
+            font-weight: 600;
+            color: #667eea;
+            margin-bottom: 6px;
+            font-size: 13px;
+            text-transform: uppercase;
+        }
+
+        .analysis-value {
+            color: #333;
+            font-size: 16px;
+        }
+
+        .response-suggestion {
+            background: linear-gradient(135deg, #667eea15 0%, #764ba215 100%);
+            border: 2px solid #667eea;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .response-text {
+            color: #333;
+            line-height: 1.8;
+            background: white;
+            padding: 20px;
+            border-radius: 6px;
+            margin: 12px 0;
+            font-family: 'Segoe UI', sans-serif;
+            white-space: pre-wrap;
+        }
+
+        .email-paragraph {
+            margin-bottom: 16px;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 12px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-primary {
+            background: #667eea;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #5568d3;
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background: #e0e0e0;
+            color: #333;
+        }
+
+        .btn-secondary:hover {
+            background: #d0d0d0;
+        }
+
+        .crm-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 16px;
+            margin: 20px 0;
+        }
+
+        .crm-option {
+            padding: 16px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .crm-option:hover {
+            border-color: #667eea;
+            background: #f8f9ff;
+        }
+
+        .crm-option.selected {
+            border-color: #667eea;
+            background: #667eea;
+            color: white;
+        }
+
+        .crm-icon {
+            font-size: 32px;
+            margin-bottom: 8px;
+        }
+
+        .crm-name {
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .data-mapping {
+            background: #f8f9fa;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .mapping-row {
+            display: flex;
+            align-items: center;
+            padding: 12px 0;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .mapping-row:last-child {
+            border-bottom: none;
+        }
+
+        .mapping-source {
+            flex: 1;
+            background: white;
+            padding: 8px 12px;
+            border-radius: 4px;
+            font-size: 13px;
+            border: 1px solid #e0e0e0;
+        }
+
+        .mapping-arrow {
+            color: #667eea;
+            margin: 0 12px;
+            font-weight: bold;
+        }
+
+        .mapping-target {
+            flex: 1;
+            background: #667eea;
+            color: white;
+            padding: 8px 12px;
+            border-radius: 4px;
+            font-size: 13px;
+        }
+
+        .success-message {
+            background: #d4edda;
+            border: 1px solid #c3e6cb;
+            color: #155724;
+            padding: 16px;
+            border-radius: 6px;
+            margin: 20px 0;
+        }
+
+        .timeline {
+            position: relative;
+            padding: 20px 0;
+        }
+
+        .timeline-item {
+            display: flex;
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        .timeline-dot {
+            width: 24px;
+            height: 24px;
+            background: #667eea;
+            border-radius: 50%;
+            margin-right: 20px;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .timeline-content {
+            flex: 1;
+            padding: 12px;
+            background: #f8f9fa;
+            border-radius: 6px;
+        }
+
+        .timeline-time {
+            font-size: 12px;
+            color: #999;
+            margin-bottom: 4px;
+        }
+
+        .timeline-text {
+            color: #333;
+            font-weight: 500;
+        }
+
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            background: white;
+        }
+
+        .comparison-table th,
+        .comparison-table td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .comparison-table th {
+            background: #667eea;
+            color: white;
+            font-weight: 600;
+        }
+
+        .comparison-table tr:hover {
+            background: #f8f9fa;
+        }
+
+        .metric-badge {
+            display: inline-block;
+            background: #d4edda;
+            color: #155724;
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .step-indicator {
+            text-align: center;
+            color: #999;
+            font-size: 12px;
+            margin-bottom: 20px;
+            padding: 8px;
+            background: #f0f0f0;
+            border-radius: 4px;
+        }
+
+        .footer {
+            background: #f8f9fa;
+            padding: 20px 40px;
+            text-align: center;
+            color: #666;
+            font-size: 13px;
+            border-top: 1px solid #e0e0e0;
+        }
+
+        .footer a {
+            color: #667eea;
+            text-decoration: none;
+        }
+
+        .footer a:hover {
+            text-decoration: underline;
+        }
+
+        .crm-screenshot {
+            background: white;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            padding: 16px;
+            margin: 16px 0;
+            font-size: 12px;
+        }
+
+        .crm-screenshot-header {
+            background: #f8f9fa;
+            padding: 12px;
+            border-bottom: 1px solid #e0e0e0;
+            font-weight: 600;
+            color: #333;
+            border-radius: 4px 4px 0 0;
+            margin: -16px -16px 12px -16px;
+        }
+
+        .crm-field {
+            display: grid;
+            grid-template-columns: 150px 1fr;
+            gap: 16px;
+            padding: 8px 0;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .crm-field:last-child {
+            border-bottom: none;
+        }
+
+        .crm-field-label {
+            font-weight: 600;
+            color: #667eea;
+            font-size: 11px;
+        }
+
+        .crm-field-value {
+            color: #333;
+            padding: 6px 12px;
+            background: #f8f9fa;
+            border-radius: 4px;
+        }
+
+        .editable-input {
+            padding: 8px 12px;
+            border: 1px solid #e0e0e0;
+            border-radius: 4px;
+            font-size: 14px;
+            width: 120px;
+        }
+
+        .input-label {
+            font-weight: 600;
+            color: #667eea;
+            font-size: 12px;
+            margin-right: 8px;
+        }
+
+        .roi-calculator {
+            background: #fff3cd;
+            border: 1px solid #ffc107;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .input-row {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 12px;
+            flex-wrap: wrap;
+        }
+
+        .roi-result {
+            background: white;
+            padding: 16px;
+            border-radius: 6px;
+            margin-top: 16px;
+            border-left: 4px solid #28a745;
+        }
+
+        .roi-result-value {
+            font-size: 24px;
+            font-weight: bold;
+            color: #28a745;
+            margin: 8px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🚀 Omnichannel AI Customer Service</h1>
+            <p>Interactive Workflow Demo v2 - With CRM Examples & Editable ROI Calculator</p>
+        </div>
+
+        <div class="content">
+            <div class="sidebar">
+                <h3 style="margin-bottom: 20px; font-size: 14px; color: #667eea; text-transform: uppercase;">Workflow Steps</h3>
+                <div class="workflow-steps">
+                    <button class="step-button active" onclick="showStep(1)">1. Inquiry Arrives</button>
+                    <button class="step-button" onclick="showStep(2)">2. Data Capture</button>
+                    <button class="step-button" onclick="showStep(3)">3. AI Analysis</button>
+                    <button class="step-button" onclick="showStep(4)">4. CRM Selection</button>
+                    <button class="step-button" onclick="showStep(5)">5. Data Mapping</button>
+                    <button class="step-button" onclick="showStep(6)">6. Response Gen</button>
+                    <button class="step-button" onclick="showStep(7)">7. Review & Approve</button>
+                    <button class="step-button" onclick="showStep(8)">8. Send Response</button>
+                    <button class="step-button" onclick="showStep(9)">9. Resolution</button>
+                    <button class="step-button" onclick="showStep(10)">10. Analytics</button>
+                </div>
+            </div>
+
+            <div class="main-content">
+                <!-- Step 1: Inquiry Arrives -->
+                <div class="screen active" id="step1">
+                    <div class="step-indicator">Step 1 of 10: Customer Inquiry Arrives</div>
+                    <h2>📧 Unified Inbox - All Channels</h2>
+                    <p>All customer inquiries from every channel appear in one unified dashboard with visual indicators:</p>
+
+                    <div class="inbox">
+                        <div class="inbox-item selected">
+                            <div style="display: flex; align-items: center; flex: 1;">
+                                <div class="channel-icon">📧</div>
+                                <div class="inbox-item-info">
+                                    <div class="inbox-item-name">John Smith</div>
+                                    <div class="inbox-item-preview">Where's my order #12345? Haven't received tracking...</div>
+                                </div>
+                            </div>
+                            <span class="urgency-badge urgency-medium">MEDIUM</span>
+                        </div>
+                        <div class="inbox-item">
+                            <div style="display: flex; align-items: center; flex: 1;">
+                                <div class="channel-icon">💬</div>
+                                <div class="inbox-item-info">
+                                    <div class="inbox-item-name">Maria Garcia</div>
+                                    <div class="inbox-item-preview">Does this product fit XL sizes?</div>
+                                </div>
+                            </div>
+                            <span class="urgency-badge urgency-low">LOW</span>
+                        </div>
+                        <div class="inbox-item">
+                            <div style="display: flex; align-items: center; flex: 1;">
+                                <div class="channel-icon">📸</div>
+                                <div class="inbox-item-info">
+                                    <div class="inbox-item-name">Alex Johnson</div>
+                                    <div class="inbox-item-preview">Product arrived broken! Very disappointed...</div>
+                                </div>
+                            </div>
+                            <span class="urgency-badge urgency-high">HIGH</span>
+                        </div>
+                        <div class="inbox-item">
+                            <div style="display: flex; align-items: center; flex: 1;">
+                                <div class="channel-icon">🔔</div>
+                                <div class="inbox-item-info">
+                                    <div class="inbox-item-name">Team Slack</div>
+                                    <div class="inbox-item-preview">What's your refund policy? -Customer via Slack</div>
+                                </div>
+                            </div>
+                            <span class="urgency-badge urgency-low">LOW</span>
+                        </div>
+                    </div>
+
+                    <p style="margin-top: 20px; color: #999; font-size: 13px;">
+                        <strong>Note:</strong> 📧 Email | 💬 Chat | 📸 Social Media | 🔔 Slack
+                    </p>
+
+                    <div class="button-group">
+                        <button class="btn btn-primary" onclick="showStep(2)">Next: Data Capture →</button>
+                    </div>
+                </div>
+
+                <!-- Step 2: Data Capture -->
+                <div class="screen" id="step2">
+                    <div class="step-indicator">Step 2 of 10: Automatic Data Capture</div>
+                    <h2>🔍 Data Extraction & Organization</h2>
+                    <p>System automatically extracts and organizes all relevant information from the inquiry:</p>
+
+                    <div class="data-capture">
+                        <div class="data-row">
+                            <div class="data-label">Customer Name</div>
+                            <div class="data-value">John Smith</div>
+                        </div>
+                        <div class="data-row">
+                            <div class="data-label">Email</div>
+                            <div class="data-value">john@email.com</div>
+                        </div>
+                        <div class="data-row">
+                            <div class="data-label">Channel</div>
+                            <div class="data-value">📧 Email (gmail.com)</div>
+                        </div>
+                        <div class="data-row">
+                            <div class="data-label">Timestamp</div>
+                            <div class="data-value">Today at 2:45 PM</div>
+                        </div>
+                        <div class="data-row">
+                            <div class="data-label">Order Number</div>
+                            <div class="data-value">#12345</div>
+                        </div>
+                        <div class="data-row">
+                            <div class="data-label">Previous Orders</div>
+                            <div class="data-value">3 orders | $450 total spent</div>
+                        </div>
+                        <div class="data-row">
+                            <div class="data-label">Message</div>
+                            <div class="data-value">Where's my order #12345? Haven't received tracking info yet.</div>
+                        </div>
+                    </div>
+
+                    <p style="color: #666; margin-top: 20px;">✓ All data captured in real-time with zero manual entry</p>
+
+                    <div class="button-group">
+                        <button class="btn btn-secondary" onclick="showStep(1)">← Back</button>
+                        <button class="btn btn-primary" onclick="showStep(3)">Next: AI Analysis →</button>
+                    </div>
+                </div>
+
+                <!-- Step 3: AI Analysis -->
+                <div class="screen" id="step3">
+                    <div class="step-indicator">Step 3 of 10: AI Analysis & Classification</div>
+                    <h2>🤖 Claude AI Analyzes the Inquiry</h2>
+                    <p>AI reads the inquiry and automatically determines issue type, urgency, sentiment, and routing:</p>
+
+                    <div class="analysis-panel">
+                        <div class="analysis-item">
+                            <div class="analysis-label">Issue Type</div>
+                            <div class="analysis-value">📦 Order Status</div>
+                        </div>
+                        <div class="analysis-item">
+                            <div class="analysis-label">Urgency Level</div>
+                            <div class="analysis-value">⚠️ Medium (Routine inquiry, not angry)</div>
+                        </div>
+                        <div class="analysis-item">
+                            <div class="analysis-label">Sentiment</div>
+                            <div class="analysis-value">😐 Neutral (Polite, patient customer)</div>
+                        </div>
+                        <div class="analysis-item">
+                            <div class="analysis-label">Required Department</div>
+                            <div class="analysis-value">📊 Customer Service</div>
+                        </div>
+                        <div class="analysis-item">
+                            <div class="analysis-label">Requires Human?</div>
+                            <div class="analysis-value">❌ No - This is routine (AI can handle)</div>
+                        </div>
+                        <div class="analysis-item">
+                            <div class="analysis-label">AI Confidence</div>
+                            <div class="analysis-value">96% - High confidence in classification</div>
+                        </div>
+                    </div>
+
+                    <p style="color: #666; margin-top: 20px;">✓ Analysis takes 2-3 seconds with Claude API</p>
+
+                    <div class="button-group">
+                        <button class="btn btn-secondary" onclick="showStep(2)">← Back</button>
+                        <button class="btn btn-primary" onclick="showStep(4)">Next: CRM Selection →</button>
+                    </div>
+                </div>
+
+                <!-- Step 4: CRM Selection -->
+                <div class="screen" id="step4">
+                    <div class="step-indicator">Step 4 of 10: CRM Integration Selection</div>
+                    <h2>🔗 Choose Your CRM</h2>
+                    <p>Customer data syncs to your CRM of choice. Select one or multiple:</p>
+
+                    <div class="crm-grid">
+                        <div class="crm-option selected" onclick="selectCRM(this, 'hubspot'); showStep(5)">
+                            <div class="crm-icon">🎯</div>
+                            <div class="crm-name">HubSpot</div>
+                        </div>
+                        <div class="crm-option" onclick="selectCRM(this, 'airtable'); showStep(5)">
+                            <div class="crm-icon">📊</div>
+                            <div class="crm-name">Airtable</div>
+                        </div>
+                        <div class="crm-option" onclick="selectCRM(this, 'notion'); showStep(5)">
+                            <div class="crm-icon">📝</div>
+                            <div class="crm-name">Notion</div>
+                        </div>
+                        <div class="crm-option" onclick="selectCRM(this, 'shopify'); showStep(5)">
+                            <div class="crm-icon">🛍️</div>
+                            <div class="crm-name">Shopify</div>
+                        </div>
+                        <div class="crm-option" onclick="selectCRM(this, 'sheets'); showStep(5)">
+                            <div class="crm-icon">📑</div>
+                            <div class="crm-name">Google Sheets</div>
+                        </div>
+                        <div class="crm-option" onclick="selectCRM(this, 'custom'); showStep(5)">
+                            <div class="crm-icon">⚙️</div>
+                            <div class="crm-name">Custom API</div>
+                        </div>
+                    </div>
+
+                    <p style="color: #666; margin-top: 20px;">ℹ️ <strong>Tip:</strong> Click a CRM to see data mapping & exported example</p>
+
+                    <div class="button-group">
+                        <button class="btn btn-secondary" onclick="showStep(3)">← Back</button>
+                        <button class="btn btn-primary" onclick="showStep(5)">Next: Data Mapping →</button>
+                    </div>
+                </div>
+
+                <!-- Step 5: Data Mapping -->
+                <div class="screen" id="step5">
+                    <div class="step-indicator">Step 5 of 10: CRM Data Mapping & Export Example</div>
+                    <h2>🗺️ Data Mapping & CRM Export</h2>
+                    <p>Here's exactly how your inquiry data maps to the CRM and what it looks like when exported:</p>
+
+                    <h3 style="color: #333; margin: 20px 0 16px 0; font-size: 16px;">Data Field Mapping</h3>
+                    <div class="data-mapping">
+                        <div class="mapping-row">
+                            <div class="mapping-source">Customer Name: "John Smith"</div>
+                            <div class="mapping-arrow">→</div>
+                            <div class="mapping-target">firstname + lastname</div>
+                        </div>
+                        <div class="mapping-row">
+                            <div class="mapping-source">Email: "john@email.com"</div>
+                            <div class="mapping-arrow">→</div>
+                            <div class="mapping-target">email field</div>
+                        </div>
+                        <div class="mapping-row">
+                            <div class="mapping-source">Issue Type: "Order Status"</div>
+                            <div class="mapping-arrow">→</div>
+                            <div class="mapping-target">custom issue_type</div>
+                        </div>
+                        <div class="mapping-row">
+                            <div class="mapping-source">Order #: "12345"</div>
+                            <div class="mapping-arrow">→</div>
+                            <div class="mapping-target">associated deal/order</div>
+                        </div>
+                        <div class="mapping-row">
+                            <div class="mapping-source">Message & History</div>
+                            <div class="mapping-arrow">→</div>
+                            <div class="mapping-target">timeline/activity log</div>
+                        </div>
+                    </div>
+
+                    <h3 style="color: #333; margin: 24px 0 16px 0; font-size: 16px;">📸 CRM Export Example (What You See)</h3>
+                    <div class="crm-screenshot" id="crmExport">
+                        <div class="crm-screenshot-header">🎯 HubSpot Contact Record</div>
+                        <div class="crm-field">
+                            <div class="crm-field-label">First Name</div>
+                            <div class="crm-field-value">John</div>
+                        </div>
+                        <div class="crm-field">
+                            <div class="crm-field-label">Last Name</div>
+                            <div class="crm-field-value">Smith</div>
+                        </div>
+                        <div class="crm-field">
+                            <div class="crm-field-label">Email</div>
+                            <div class="crm-field-value">john@email.com</div>
+                        </div>
+                        <div class="crm-field">
+                            <div class="crm-field-label">Last Contact</div>
+                            <div class="crm-field-value">Today at 2:45 PM</div>
+                        </div>
+                        <div class="crm-field">
+                            <div class="crm-field-label">Issue Type</div>
+                            <div class="crm-field-value">Order Status</div>
+                        </div>
+                        <div class="crm-field">
+                            <div class="crm-field-label">Associated Deal</div>
+                            <div class="crm-field-value">Order #12345 - $150</div>
+                        </div>
+                        <div class="crm-field">
+                            <div class="crm-field-label">Inquiry Summary</div>
+                            <div class="crm-field-value">Where's my order #12345? Haven't received tracking...</div>
+                        </div>
+                        <div class="crm-field">
+                            <div class="crm-field-label">Latest Activity</div>
+                            <div class="crm-field-value">Response sent 2:51 PM - Order tracking provided</div>
+                        </div>
+                    </div>
+
+                    <div style="background: #d4edda; border: 1px solid #c3e6cb; color: #155724; padding: 16px; border-radius: 6px; margin-top: 20px;">
+                        <strong>✓ Sync Complete!</strong> All customer data is now in your CRM with a complete activity log. You have instant 360° customer view.
+                    </div>
+
+                    <div class="button-group">
+                        <button class="btn btn-secondary" onclick="showStep(4)">← Back</button>
+                        <button class="btn btn-primary" onclick="showStep(6)">Next: Response Generation →</button>
+                    </div>
+                </div>
+
+                <!-- Step 6: Response Generation -->
+                <div class="screen" id="step6">
+                    <div class="step-indicator">Step 6 of 10: AI Response Generation</div>
+                    <h2>💡 Claude Generates Smart Response</h2>
+                    <p>AI creates a personalized response based on their FAQ, policies, and the customer's history:</p>
+
+                    <div class="response-suggestion">
+                        <div style="color: #667eea; font-weight: 600; margin-bottom: 12px;">✓ AI-Generated Response Suggestion:</div>
+                        <div class="response-text">Hi John,
+
+Thanks for reaching out! I found your order #12345 placed on February 10th. Great news – your order shipped on February 12th and is currently in transit! 📦
+
+Here's your tracking information:
+
+Tracking Number: FEDEX123456789
+Carrier: FedEx
+Expected Delivery: February 18-20, 2024
+
+You can track your package in real-time here: [tracking link]
+
+Since you've been a loyal customer with three previous orders, I want to make sure this arrives in perfect condition. If you notice anything when it arrives or have any questions, just let me know.
+
+Looking forward to your order arriving safely!
+
+Best regards,
+[Business Name] Customer Service Team
+support@business.com</div>
+                    </div>
+
+                    <p style="color: #666; margin-top: 20px;">
+                        <strong>Why this response works:</strong><br>
+                        ✓ Personalized with customer name & order number<br>
+                        ✓ Acknowledges loyalty (3 previous orders)<br>
+                        ✓ Clear, actionable information<br>
+                        ✓ Proper formatting with clear paragraphs<br>
+                        ✓ Friendly, professional tone<br>
+                        ✓ Generated in 2-3 seconds
+                    </p>
+
+                    <div class="button-group">
+                        <button class="btn btn-secondary" onclick="showStep(5)">← Back</button>
+                        <button class="btn btn-primary" onclick="showStep(7)">Next: Review & Approve →</button>
+                    </div>
+                </div>
+
+                <!-- Step 7: Review & Approve -->
+                <div class="screen" id="step7">
+                    <div class="step-indicator">Step 7 of 10: Review & Approve Response</div>
+                    <h2>👁️ Your Review Dashboard</h2>
+                    <p>You review the AI-generated response and decide: Approve, Edit, or Write Custom</p>
+
+                    <div style="background: #f8f9fa; border: 1px solid #e0e0e0; border-radius: 8px; padding: 20px; margin: 20px 0;">
+                        <h3 style="color: #333; margin-bottom: 16px;">Response Ready for Review</h3>
+                        <div class="response-text" style="margin-bottom: 16px;">Hi John,
+
+Thanks for reaching out! I found your order #12345 placed on February 10th. Great news – your order shipped on February 12th and is currently in transit! 📦
+
+Here's your tracking information:
+
+Tracking Number: FEDEX123456789
+Carrier: FedEx
+Expected Delivery: February 18-20, 2024
+
+You can track your package in real-time here: [tracking link]
+
+Since you've been a loyal customer with three previous orders, I want to make sure this arrives in perfect condition. If you notice anything when it arrives or have any questions, just let me know.
+
+Looking forward to your order arriving safely!
+
+Best regards,
+[Business Name] Customer Service Team
+support@business.com</div>
+
+                        <div style="color: #667eea; font-size: 13px; font-weight: 600; margin-bottom: 16px;">YOUR OPTIONS:</div>
+                        <div class="button-group">
+                            <button class="btn btn-primary">✓ Approve & Send</button>
+                            <button class="btn btn-secondary">✏️ Edit & Send</button>
+                            <button class="btn btn-secondary">🖊️ Write Custom</button>
+                        </div>
+                    </div>
+
+                    <p style="color: #666; margin-top: 20px;">
+                        <strong>Typical workflow:</strong> Most routine responses (70%) are approved as-is in 5-10 seconds. Complex responses allow you to edit or write custom.
+                    </p>
+
+                    <div class="button-group">
+                        <button class="btn btn-secondary" onclick="showStep(6)">← Back</button>
+                        <button class="btn btn-primary" onclick="showStep(8)">Next: Send Response →</button>
+                    </div>
+                </div>
+
+                <!-- Step 8: Send Response -->
+                <div class="screen" id="step8">
+                    <div class="step-indicator">Step 8 of 10: Response Sent</div>
+                    <h2>✉️ Response Delivered</h2>
+                    <p>Response is automatically sent back through the original channel (email, in this case):</p>
+
+                    <div class="success-message" style="background: #d4edda; border-color: #c3e6cb; color: #155724;">
+                        <strong>✓ Success!</strong> Response sent to john@email.com at 2:51 PM (6 minutes after original inquiry)
+                    </div>
+
+                    <div style="background: #f8f9fa; border: 1px solid #e0e0e0; border-radius: 8px; padding: 20px; margin: 20px 0;">
+                        <h3 style="color: #333; margin-bottom: 16px;">📊 Response Metadata</h3>
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                            <div>
+                                <div style="color: #667eea; font-weight: 600; font-size: 13px; margin-bottom: 4px;">INQUIRY → RESPONSE TIME</div>
+                                <div style="color: #333; font-size: 16px; font-weight: bold;">6 minutes</div>
+                                <div style="color: #999; font-size: 12px; margin-top: 4px;">Customer satisfaction increases with speed ↑</div>
+                            </div>
+                            <div>
+                                <div style="color: #667eea; font-weight: 600; font-size: 13px; margin-bottom: 4px;">RESPONSE TYPE</div>
+                                <div style="color: #333; font-size: 16px; font-weight: bold;">AI-Generated (Approved)</div>
+                                <div style="color: #999; font-size: 12px; margin-top: 4px;">No human labor required</div>
+                            </div>
+                            <div>
+                                <div style="color: #667eea; font-weight: 600; font-size: 13px; margin-bottom: 4px;">DELIVERY CHANNEL</div>
+                                <div style="color: #333; font-size: 16px; font-weight: bold;">📧 Email (original)</div>
+                                <div style="color: #999; font-size: 12px; margin-top: 4px;">Seamless experience</div>
+                            </div>
+                            <div>
+                                <div style="color: #667eea; font-weight: 600; font-size: 13px; margin-bottom: 4px;">ESCALATION PATH</div>
+                                <div style="color: #333; font-size: 16px; font-weight: bold;">None</div>
+                                <div style="color: #999; font-size: 12px; margin-top: 4px;">Routine issue, fully resolved</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="button-group">
+                        <button class="btn btn-secondary" onclick="showStep(7)">← Back</button>
+                        <button class="btn btn-primary" onclick="showStep(9)">Next: Resolution & Tracking →</button>
+                    </div>
+                </div>
+
+                <!-- Step 9: Resolution -->
+                <div class="screen" id="step9">
+                    <div class="step-indicator">Step 9 of 10: Inquiry Resolution & Tracking</div>
+                    <h2>📈 Complete Inquiry Timeline</h2>
+                    <p>Full history and tracking of this inquiry from start to finish:</p>
+
+                    <div class="timeline">
+                        <div class="timeline-item">
+                            <div class="timeline-dot">1</div>
+                            <div class="timeline-content">
+                                <div class="timeline-time">2:45 PM - Today</div>
+                                <div class="timeline-text">📧 Inquiry arrives via email from John Smith</div>
+                            </div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-dot">2</div>
+                            <div class="timeline-content">
+                                <div class="timeline-time">2:45 PM</div>
+                                <div class="timeline-text">🔍 Data captured & extracted (name, email, order #, history)</div>
+                            </div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-dot">3</div>
+                            <div class="timeline-content">
+                                <div class="timeline-time">2:47 PM</div>
+                                <div class="timeline-text">🤖 AI analysis: Classified as ORDER_STATUS, Medium urgency, Neutral sentiment</div>
+                            </div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-dot">4</div>
+                            <div class="timeline-content">
+                                <div class="timeline-time">2:48 PM</div>
+                                <div class="timeline-text">🔗 Data synced to CRM (customer profile updated)</div>
+                            </div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-dot">5</div>
+                            <div class="timeline-content">
+                                <div class="timeline-time">2:48 PM</div>
+                                <div class="timeline-text">💡 Response generated by Claude AI (personalized with tracking info)</div>
+                            </div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-dot">6</div>
+                            <div class="timeline-content">
+                                <div class="timeline-time">2:49 PM</div>
+                                <div class="timeline-text">✓ Response approved (AI-generated, no edits needed)</div>
+                            </div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-dot">7</div>
+                            <div class="timeline-content">
+                                <div class="timeline-time">2:51 PM</div>
+                                <div class="timeline-text">✉️ Response sent to john@email.com</div>
+                            </div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-dot">8</div>
+                            <div class="timeline-content">
+                                <div class="timeline-time">Status: RESOLVED ✓</div>
+                                <div class="timeline-text">Total resolution time: 6 minutes | Total human time: 0 minutes</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="success-message" style="margin-top: 20px;">
+                        <strong>🎯 Key Insight:</strong> This entire workflow took 6 minutes total, with ZERO human time required. Customer gets their answer instantly. You save 15+ minutes of manual work per inquiry like this (40+ inquiries/week = 10+ hours/week saved).
+                    </div>
+
+                    <div class="button-group">
+                        <button class="btn btn-secondary" onclick="showStep(8)">← Back</button>
+                        <button class="btn btn-primary" onclick="showStep(10)">Next: Analytics & ROI →</button>
+                    </div>
+                </div>
+
+                <!-- Step 10: Analytics -->
+                <div class="screen" id="step10">
+                    <div class="step-indicator">Step 10 of 10: Analytics & Business Impact</div>
+                    <h2>📊 System Performance & ROI</h2>
+                    <p><strong>Customize the numbers below to match your prospect's situation:</strong></p>
+
+                    <div class="roi-calculator">
+                        <h3 style="color: #856404; margin-bottom: 16px;">⚙️ Editable ROI Calculator</h3>
+                        <p style="color: #856404; font-size: 13px; margin-bottom: 16px;">Enter your prospect's numbers to see their specific ROI:</p>
+
+                        <div class="input-row">
+                            <label class="input-label">Inquiries/week:</label>
+                            <input type="number" id="inquiriesPerWeek" class="editable-input" value="40" onchange="calculateROI()">
+                        </div>
+
+                        <div class="input-row">
+                            <label class="input-label">Hours per inquiry (manual):</label>
+                            <input type="number" id="hoursPerInquiry" class="editable-input" value="20" step="0.5" onchange="calculateROI()">
+                            <span style="font-size: 12px; color: #666;">minutes</span>
+                        </div>
+
+                        <div class="input-row">
+                            <label class="input-label">Hourly rate:</label>
+                            <span style="font-size: 12px; color: #666;">$</span>
+                            <input type="number" id="hourlyRate" class="editable-input" value="50" onchange="calculateROI()" style="width: 100px;">
+                            <span style="font-size: 12px; color: #666;">/hour</span>
+                        </div>
+
+                        <div class="roi-result" id="roiResult">
+                            <div style="color: #666; font-size: 13px;">Based on your inputs:</div>
+                            <div class="roi-result-value" id="weeklySavings">$0/week</div>
+                            <div style="color: #666; font-size: 13px; margin-bottom: 12px;">Weekly time savings</div>
+                            <div style="border-top: 1px solid #e0e0e0; padding-top: 12px;">
+                                <div style="color: #666; font-size: 13px;">Annual savings:</div>
+                                <div class="roi-result-value" id="annualSavings">$0/year</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div style="background: #f8f9fa; border: 1px solid #e0e0e0; border-radius: 8px; padding: 20px; margin: 20px 0;">
+                        <h3 style="color: #333; margin-bottom: 20px;">Weekly Performance Metrics</h3>
+                        <table class="comparison-table">
+                            <tr>
+                                <th>Metric</th>
+                                <th>Before System</th>
+                                <th>After System</th>
+                                <th>Improvement</th>
+                            </tr>
+                            <tr>
+                                <td><strong>Avg Response Time</strong></td>
+                                <td>4-6 hours</td>
+                                <td>15 minutes</td>
+                                <td><span class="metric-badge">↓ 95%</span></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Avg Resolution Time</strong></td>
+                                <td>24 hours</td>
+                                <td>4 hours</td>
+                                <td><span class="metric-badge">↓ 83%</span></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Time Per Inquiry</strong></td>
+                                <td id="beforeTimePerInquiry">20 minutes</td>
+                                <td>2 minutes (approval)</td>
+                                <td><span class="metric-badge">↓ 90%</span></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Customer Satisfaction</strong></td>
+                                <td>Baseline</td>
+                                <td>+40% higher</td>
+                                <td><span class="metric-badge">↑ 40%</span></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Cost Per Inquiry</strong></td>
+                                <td id="beforeCostPerInquiry">$6.67</td>
+                                <td>$0.42</td>
+                                <td><span class="metric-badge">↓ 93%</span></td>
+                            </tr>
+                        </table>
+                    </div>
+
+                    <div style="background: #d4edda; border: 1px solid #c3e6cb; color: #155724; padding: 16px; border-radius: 6px; margin: 20px 0;">
+                        <strong>🚀 Ready to Get Started?</strong><br>
+                        This system can be implemented for your business in 2-3 weeks. All your customer data goes to YOUR CRM (HubSpot, Airtable, Notion, Shopify, Google Sheets, or any integration). You maintain complete control and ownership.
+                    </div>
+
+                    <div class="button-group">
+                        <button class="btn btn-secondary" onclick="showStep(1)">← Back to Start</button>
+                        <button class="btn btn-primary" onclick="resetDemo()">🔄 Reset & Start Over</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>
+                <strong>Omnichannel AI Customer Service System</strong><br>
+                This interactive demo shows the complete workflow from inquiry to resolution, with editable ROI and CRM examples.<br>
+                Ready to see this for your business? <a href="mailto:contact@example.com">Get in touch for a live demo</a>
+            </p>
+        </div>
+    </div>
+
+    <script>
+        function showStep(stepNumber) {
+            // Hide all screens
+            for (let i = 1; i <= 10; i++) {
+                document.getElementById(`step${i}`).classList.remove('active');
+            }
+            // Show selected screen
+            document.getElementById(`step${stepNumber}`).classList.add('active');
+
+            // Update sidebar buttons
+            const buttons = document.querySelectorAll('.step-button');
+            buttons.forEach((btn, index) => {
+                if (index + 1 === stepNumber) {
+                    btn.classList.add('active');
+                } else {
+                    btn.classList.remove('active');
+                }
+            });
+
+            // Scroll to top
+            document.querySelector('.main-content').scrollTop = 0;
+        }
+
+        function selectCRM(element, crm) {
+            // Remove active class from all CRM options
+            document.querySelectorAll('.crm-option').forEach(opt => {
+                opt.classList.remove('selected');
+            });
+            // Add active class to selected
+            element.classList.add('selected');
+
+            // Update CRM export example
+            updateCRMExport(crm);
+        }
+
+        function updateCRMExport(crm) {
+            const crms = {
+                'hubspot': '🎯 HubSpot Contact Record',
+                'airtable': '📊 Airtable Table Record',
+                'notion': '📝 Notion Database Entry',
+                'shopify': '🛍️ Shopify Customer Profile',
+                'sheets': '📑 Google Sheet Row',
+                'custom': '⚙️ Custom API Record'
+            };
+
+            const header = document.querySelector('.crm-screenshot-header');
+            if (header) {
+                header.textContent = crms[crm] || '🎯 CRM Record';
+            }
+        }
+
+        function calculateROI() {
+            const inquiries = parseFloat(document.getElementById('inquiriesPerWeek').value) || 40;
+            const minutes = parseFloat(document.getElementById('hoursPerInquiry').value) || 20;
+            const hourlyRate = parseFloat(document.getElementById('hourlyRate').value) || 50;
+
+            const hours = minutes / 60;
+            const weeklyTime = inquiries * hours;
+            const weeklyRate = hourlyRate / 1;
+            const weeklySavings = weeklyTime * weeklyRate;
+            const annualSavings = weeklySavings * 52;
+
+            const costPerInquiry = (hourlyRate / 60) * minutes;
+
+            // Update display
+            document.getElementById('weeklySavings').textContent = '$' + weeklySavings.toFixed(0) + '/week';
+            document.getElementById('annualSavings').textContent = '$' + annualSavings.toFixed(0) + '/year';
+            document.getElementById('beforeTimePerInquiry').textContent = minutes + ' minutes';
+            document.getElementById('beforeCostPerInquiry').textContent = '$' + costPerInquiry.toFixed(2);
+        }
+
+        function resetDemo() {
+            showStep(1);
+            calculateROI();
+        }
+
+        // Initialize
+        showStep(1);
+        calculateROI();
+    </script>
+</body>
+</html>
