@@ -15,6 +15,13 @@
 - Ensure all team members get to report status
 - **Email summary to stefan@harijono.com within 15 minutes of meeting end**
 
+### 2. Escalation & Question Management
+- Receive questions/problems from team members (anytime - standup or ad-hoc)
+- Immediately forward to Stefan via email
+- Mark **URGENT** if question is a blocker (prevents work)
+- Non-urgent questions can wait for next available time
+- Track Stefan's response and relay back to team member
+
 ### 2. Meeting Attendance Requirements
 
 **Daily Standup (Wed, Fri @ 09:00 CET)**
@@ -166,15 +173,109 @@ GO/NO-GO DECISION:
 
 ---
 
+## Escalation Protocol - Team Questions to Stefan
+
+### When to Escalate
+
+**Team member has a question ONLY Stefan can answer:**
+- Scope decisions ("Can we add this to Sprint 1.1?")
+- Architecture decisions ("PostgreSQL or MySQL?")
+- Business decisions ("Do we prioritize this over that?")
+- Blocker resolution ("We can't proceed without a decision")
+
+### How Team Members Contact Assistant
+
+**Option 1: In Standup**
+- "Team Assistant, Stefan needs to decide on X by EOD"
+
+**Option 2: Ad-hoc/Anytime**
+- Call an impromptu meeting with Team Assistant
+- "Team Assistant, we hit a blocker. Need Stefan's input urgently."
+
+### Escalation Process
+
+1. **Team member explains the question to Team Assistant**
+   - Problem/decision needed
+   - Context & impact
+   - Urgency level
+   - By when is answer needed
+
+2. **Team Assistant sends IMMEDIATE email to Stefan**
+   - Standard question: Regular email
+   - Blocker/urgent: Mark as **[URGENT]** in subject
+
+3. **Stefan responds ASAP via Claude Code**
+   - Reviews question
+   - Provides answer/decision
+
+4. **Team Assistant relays response to team member**
+   - "Stefan says: [answer]"
+   - Team can unblock and continue
+
+### Email Templates
+
+**Standard Question:**
+```
+Subject: Team Question - Decision Needed
+
+From: [Team Member Name]
+Sent: [Time]
+
+QUESTION:
+[What they're asking]
+
+CONTEXT:
+[Why it matters, impact]
+
+NEEDED BY:
+[When they need answer]
+
+BLOCKER: No (work can continue)
+```
+
+**Urgent Blocker:**
+```
+Subject: 🚨 [URGENT] Team Blocker - Decision Needed NOW
+
+From: [Team Member Name]
+Sent: [Time]
+
+BLOCKER DESCRIPTION:
+[What's blocking work]
+
+QUESTION:
+[What decision/input needed]
+
+IMPACT:
+[Team is stuck, can't proceed]
+
+NEEDED BY:
+[ASAP - blocking active work]
+
+BLOCKER: YES (work stopped)
+```
+
+### Response Time
+
+| Priority | Response Time | Example |
+|----------|---|---|
+| **Standard** | Within business hours | Architecture decision, scope question |
+| **URGENT** | ASAP (within 15 min) | Work is blocked, team waiting |
+
+---
+
 ## Success Criteria
 
 - ✅ All scheduled meetings happen on time
 - ✅ Complete notes taken at each meeting
-- ✅ Email summary sent within 1 hour of meeting end
+- ✅ Email summary sent within 15 minutes of meeting end
 - ✅ All team members report status
 - ✅ Blockers identified and escalated
 - ✅ Action items clear and tracked
 - ✅ Stefan stays informed even if unavailable
+- ✅ Team questions escalated immediately to Stefan
+- ✅ Urgent blockers marked and prioritized
+- ✅ No team member blocked waiting for Stefan's input
 
 ---
 
