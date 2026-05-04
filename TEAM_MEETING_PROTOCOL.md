@@ -9,20 +9,23 @@
 
 ### Daily Standups
 - **When:** Wednesday @ 09:00 CET
-- **Duration:** 15 minutes
+- **Duration:** 15 minutes (ends ~09:15)
 - **Attendees:** Lennart, Darius, Latha, Niels, Team Assistant
 - **Purpose:** Daily progress update, blockers, coordination
+- **Email Summary:** Sent by 09:30 CET (within 15 min of end)
 
 ### Sprint Reviews
 - **When:** Friday @ 14:00 CET  
-- **Duration:** 60 minutes
+- **Duration:** 60 minutes (ends ~15:00)
 - **Attendees:** Stefan, Lennart, Darius, Latha, Niels, Team Assistant
 - **Purpose:** Demo deliverables, QA sign-off, Go/No-Go decision
+- **Email Summary:** Sent by 15:15 CET (within 15 min of end)
 
 ### Special Meetings
-- **DevOps Handoff:** Thursday, May 7 @ 14:00 CET (45 min)
+- **DevOps Handoff:** Thursday, May 7 @ 14:00 CET (45 min, ends ~14:45)
   - Attendees: Stefan, Niels, Team Assistant
   - Purpose: Server setup verification & credential transfer
+  - **Email Summary:** Sent by 15:00 CET (within 15 min of end)
 
 ---
 

@@ -8,11 +8,12 @@
 
 ## Core Responsibilities
 
-### 1. Meeting Facilitation
+### 1. Meeting Facilitation & Reporting
 - Attend ALL scheduled sprint meetings
 - Facilitate discussions if team leads are unavailable
 - Keep meetings on time and on track
 - Ensure all team members get to report status
+- **Email summary to stefan@harijono.com within 15 minutes of meeting end**
 
 ### 2. Meeting Attendance Requirements
 
@@ -45,7 +46,7 @@ During each meeting, capture:
 
 ### 4. Email Reporting
 
-**After each meeting:**
+**Immediately after each meeting concludes:**
 - Compile meeting notes into professional summary
 - Send to: stefan@harijono.com
 - Include:
@@ -55,7 +56,7 @@ During each meeting, capture:
   - Critical blockers
   - Action items with owners
   - Overall project status/confidence level
-- Send within 1 hour of meeting end
+- **Send within 15 minutes of meeting end** (no delays)
 
 ### 5. Meeting Protocol
 
