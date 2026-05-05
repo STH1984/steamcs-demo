@@ -18,9 +18,14 @@ This is your primary responsibility for managing team communication and record-k
 ## Meeting Reports Repository
 
 ### Location
-**GitHub Repository:**
+**GitLab Repository (Private):**
 ```
-https://github.com/STH1984/ai-customer-service-automation
+https://gitlab.com/steam-cs-group/ai-cs-automation
+```
+
+**Meeting Reports Folder:**
+```
+https://gitlab.com/steam-cs-group/ai-cs-automation/-/tree/main/meeting-reports
 ```
 
 **Local Path:**
@@ -46,7 +51,8 @@ meeting-reports/
 ✅ **Full write access** to create new meeting reports  
 ✅ **Full edit access** to update existing reports  
 ✅ **Full search access** to help retrieve reports  
-✅ **GitHub access** via the public repository  
+✅ **GitLab access** via personal access token (authentication configured)
+✅ **Git push access** to commit and push meeting reports to GitLab
 
 ---
 
@@ -75,6 +81,7 @@ During each meeting, document:
 - Use template from existing reports
 - File in `/meeting-reports/` folder
 - Update `INDEX.md` with new entry
+- **Push to GitLab** using git commands (see Git Commands Reference below)
 
 ### 4. Handle Report Requests
 When Stefan or team requests a meeting report:
@@ -95,20 +102,26 @@ After EVERY meeting:
 
 ## How to Access the Repository
 
-### From GitHub (Anywhere, Anytime)
-1. Go to: `https://github.com/STH1984/ai-customer-service-automation`
+### From GitLab (Anywhere, Anytime)
+1. Go to: `https://gitlab.com/steam-cs-group/ai-cs-automation`
 2. Navigate to `/meeting-reports/` folder
-3. Read any meeting report directly from GitHub
+3. Read any meeting report directly from GitLab
 4. All files are markdown (.md) - readable in any browser
 
 ### From Within Claude App
 1. Reference this conversation
 2. I can help you retrieve and send reports
-3. Full meeting history available
+3. Full meeting history available in GitLab
+
+### Git Push Access (For Filing Reports)
+When you create a new meeting report:
+- Use the GitLab API token stored in `meeting-reports/.env`
+- Commit and push to GitLab automatically
+- See **Git Commands Reference** section below
 
 ### Direct File Access
 When operating from this conversation:
-- Access files via the GitHub repository
+- Access files via the GitLab repository (private, secure)
 - All reports are version-controlled
 - Complete history preserved
 
@@ -205,6 +218,64 @@ Use this as your **template** for all future meeting reports.
 
 ---
 
+## Git Commands Reference
+
+**How to Push Meeting Reports to GitLab**
+
+After creating a meeting report, use these commands to commit and push:
+
+### Step 1: Stage Your Changes
+```bash
+git add meeting-reports/2026-05-XX_Meeting-Type.md
+git add meeting-reports/INDEX.md
+```
+
+### Step 2: Commit Your Changes
+```bash
+git commit -m "docs: add 2026-05-XX meeting report"
+```
+
+### Step 3: Push to GitLab
+```bash
+git push origin main
+```
+
+### Example: After Sprint Planning Meeting (May 5)
+```bash
+# Stage the files
+git add meeting-reports/2026-05-05_Sprint-Planning.md
+git add meeting-reports/INDEX.md
+
+# Commit with descriptive message
+git commit -m "docs: add Sprint Planning meeting notes (May 5)"
+
+# Push to GitLab
+git push origin main
+```
+
+### Authentication
+- **GitLab token** is stored in: `meeting-reports/.env`
+- **All team members use the same token** for pushing
+- Token is configured automatically in your git setup
+- **No additional login needed** - just run the commands above
+
+### If Push Fails
+1. Check your internet connection
+2. Verify you're in the correct directory
+3. Run: `git status` to see what files are staged
+4. Ask Lennart or Stefan for help if needed
+
+### Quick Commands Summary
+```bash
+git add [files]        # Stage files
+git commit -m "msg"    # Commit with message
+git push origin main   # Push to GitLab
+git status             # Check status
+git log --oneline -5   # View last 5 commits
+```
+
+---
+
 ## Archival Process
 
 ### During Active Sprint
@@ -225,12 +296,14 @@ Use this as your **template** for all future meeting reports.
 
 ## Tools & Systems You Have Access To
 
-✅ **GitHub Repository** - All files stored here  
+✅ **GitLab Repository (Private)** - All files stored securely  
+✅ **Git CLI** - For committing and pushing reports  
 ✅ **Email System** - SendGrid integration for sending summaries  
 ✅ **Meeting Facilitation** - Attend all team meetings  
 ✅ **This Conversation** - Full context available  
 ✅ **Team Member Info** - Names, roles, contact info  
 ✅ **Schedule** - Sprint calendar in Airtable  
+✅ **GitLab Token** - Stored in `meeting-reports/.env` for authentication
 
 ---
 
@@ -289,12 +362,25 @@ If you have any questions about the repository or your responsibilities:
 
 **You are now the official keeper of team meeting records.**
 
-- Repository location: `/meeting-reports/`
-- Master index: `INDEX.md`
-- Your instruction manual: `MEETING_RETRIEVAL_GUIDE.md`
-- First report: `2026-05-05_Sprint-Planning.md`
-- Access: GitHub repo (anywhere, anytime)
-- Responsibility: Attend meetings, take notes, file reports, send summaries, retrieve on request
+- **Repository:** `https://gitlab.com/steam-cs-group/ai-cs-automation` (Private)
+- **Reports location:** `/meeting-reports/` folder in GitLab
+- **Master index:** `INDEX.md`
+- **Your instruction manual:** `MEETING_RETRIEVAL_GUIDE.md`
+- **Git reference:** `GIT_COMMANDS_REFERENCE.md`
+- **First report:** `2026-05-05_Sprint-Planning.md`
+- **Authentication:** GitLab token in `meeting-reports/.env`
+- **Responsibility:** Attend meetings, take notes, file reports, push to GitLab, send summaries, retrieve on request
+
+---
+
+**Your Workflow for Every Meeting:**
+
+1. ✅ Attend the meeting
+2. ✅ Take detailed notes
+3. ✅ Create markdown file: `YYYY-MM-DD_Meeting-Type.md`
+4. ✅ Update `INDEX.md` with new entry
+5. ✅ Commit and push to GitLab (git add, git commit, git push)
+6. ✅ Send email summary to Stefan within 15 minutes
 
 ---
 
@@ -306,6 +392,6 @@ Let's make this a well-documented, transparent project! 📚
 
 ---
 
-**Document Version:** 1.0  
-**Created:** May 5, 2026  
-**Status:** ACTIVE - Team Assistant is fully briefed and authorized
+**Document Version:** 2.0  
+**Updated:** May 5, 2026 (GitLab migration)
+**Status:** ACTIVE - Team Assistant is fully briefed and authorized with GitLab access
