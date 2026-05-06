@@ -2,6 +2,7 @@ require('dotenv').config();
 const express = require('express');
 const cors = require('cors');
 const helmet = require('helmet');
+const path = require('path');
 const logger = require('./utils/logger');
 
 const app = express();
@@ -11,6 +12,9 @@ app.use(helmet());
 app.use(cors());
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
+
+// Serve static files from public directory
+app.use(express.static(path.join(__dirname, '../public')));
 
 // Request logging
 app.use((req, res, next) => {
@@ -27,11 +31,17 @@ app.get('/api/health', (req, res) => {
   });
 });
 
+// Demo page
+app.get('/demo', (req, res) => {
+  res.sendFile(path.join(__dirname, '../public/demo.html'));
+});
+
 // Placeholder routes (to be implemented in Sprint 1.1)
 app.use('/api/auth', require('./routes/auth'));
 app.use('/api/inquiries', require('./routes/inquiries'));
 app.use('/api/responses', require('./routes/responses'));
 app.use('/api/knowledge-base', require('./routes/knowledge-base'));
+app.use('/api/demo', require('./routes/demo'));
 
 // Error handling middleware
 app.use((err, req, res, next) => {

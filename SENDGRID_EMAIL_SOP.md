@@ -40,7 +40,7 @@ Standardize how Claude Code agents send emails via SendGrid API. All email commu
 - `BODY`: Email body (HTML formatted for readability)
 - `TO_EMAIL`: `stefan@harijono.com` (default)
 - `FROM_EMAIL`: `noreply@steamcs.com`
-- `API_KEY`: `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`
+- `API_KEY`: `SG.xxxxxxxxxxxxxxxxxxxx`
 
 ### Step 2: Invoke SendGrid API via Bash
 
@@ -49,7 +49,7 @@ Standardize how Claude Code agents send emails via SendGrid API. All email commu
 ```bash
 curl --request POST \
   --url https://api.sendgrid.com/v3/mail/send \
-  --header "Authorization: Bearer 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" \
+  --header "Authorization: Bearer SG.xxxxxxxxxxxxxxxxxxxx" \
   --header "Content-Type: application/json" \
   --data '{
     "personalizations": [
@@ -235,7 +235,7 @@ curl --request POST \
 SUBJECT="Your Subject Here"
 TO_EMAIL="stefan@harijono.com"
 FROM_EMAIL="noreply@steamcs.com"
-API_KEY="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"
+API_KEY="SG.xxxxxxxxxxxxxxxxxxxx"
 BODY_HTML="<h2>Your HTML content here</h2><p>Message text.</p>"
 
 # Step 2: Send via curl
